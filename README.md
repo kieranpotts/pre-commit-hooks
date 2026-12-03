@@ -1,5 +1,7 @@
 # pre-commit-hooks
 
+<!-- Agents MUST read `./AGENTS.md`. This document is primarily for humans. -->
+
 Reusable hook configurations for the [pre-commit](https://pre-commit.com/) framework.
 
 ## Available hooks
