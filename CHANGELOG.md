@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-28
+
 - **Breaking:** `validate-commit-message` hook now also rejects:
   - Descriptions with uppercase letters, non-ASCII characters, or uncommon
     punctuation such as `!` and `?`.
