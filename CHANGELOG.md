@@ -2,6 +2,19 @@
 
 ## [Unreleased]
 
+- **Breaking:** `validate-commit-message` hook now also rejects:
+  - Descriptions with uppercase letters, non-ASCII characters, or uncommon
+    punctuation such as `!` and `?`.
+  - Descriptions that end with a period.
+  - Flags other than `BREAKING`, `INCOMPAT`, `WIP`, `TEMPORARY`, and
+    `EXPERIMENT`.
+  - Subject lines longer than 72 characters.
+  - Bodies not separated from the subject by a blank line.
+  - Trailers, eg. `Closes: #123` or `Co-Authored-By: …`.
+- `merge` and `revert` messages are exempt from the new checks.
+- Added a warning for subject lines longer than 50 characters.
+- Added the `--allow-flag` argument, to permit additional flags.
+
 ## [0.5.0] - 2026-08-12
 
 - Renamed `release` to `version` commit message type, consistent with TS-9.

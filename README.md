@@ -6,7 +6,7 @@ Reusable hook configurations for the [pre-commit](https://pre-commit.com/) frame
 
 ## Available hooks
 
-- **`validate-commit-message`** — Validates that commit messages follow the format `<type>: <description>`, where `<type>` is one of the allowed revision types.
+- **`validate-commit-message`** — Validates that commit messages follow the format `<type>: <description>[ - <flag>]`, where `<type>` is one of the allowed revision types. See [commit message rules](#commit-message-rules).
 
 ## Usage
 
@@ -37,6 +37,26 @@ pre-commit install
 ```
 
 This installs all hook types declared in `.pre-commit-config.yaml` (`pre-commit`, `commit-msg`).
+
+## Commit message rules
+
+The `validate-commit-message` hook enforces these rules:
+
+- The description starts with a lowercase letter or a digit. It contains only lowercase letters, digits, spaces, and common punctuation: `` ` ' " - . , : ; / ( ) # + * _ & % = < > @ ``. It does not end with a period.
+- The flag, if there is one, is `BREAKING`, `INCOMPAT`, `WIP`, `TEMPORARY`, or `EXPERIMENT`.
+- There is no Conventional Commits scope or `!`, as in `fix(parser)!: …`.
+- The subject line is at most 72 characters. The hook prints a warning above 50.
+- A blank line separates the subject from the body.
+- There are no trailers, eg. `Closes: #123` or `Co-Authored-By: …`.
+
+`version` descriptions may include uppercase letters, eg. `version: 1.0.0-RC.1`. For `merge` and `revert` messages, only the type and the first character of the description are checked.
+
+To permit additional flags in a project, use the `--allow-flag` argument:
+
+```yaml
+      - id: validate-commit-message
+        args: [--allow-flag=DRAFT]
+```
 
 -----
 

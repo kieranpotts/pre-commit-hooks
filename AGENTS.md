@@ -21,10 +21,13 @@ and runs the same hooks it distributes.
 ## Project structure
 
 - [**hooks/validate_commit_message.py**](./hooks/validate_commit_message.py) —
-  Validates that a commit message matches `<type>: <description>`, where
-  `<type>` is one of the revision types defined in TS-9 (eg. `behavior`, `chore`,
-  `fix`) plus the extended set for non-executable content repositories (`create`,
-  `update`, `delete`).
+  Validates that a commit message matches `<type>: <description>[ - <flag>]`,
+  and checks its characters, length, and trailers. `<type>` is one of the
+  revision types defined in TS-9 (eg. `behavior`, `chore`, `fix`) plus the
+  extended set for non-executable content repositories (`create`, `update`,
+  `delete`).
+
+- [**test/**](./test/) — Tests for the hook, using only the standard library.
 
 - [**.pre-commit-hooks.yaml**](./.pre-commit-hooks.yaml) — The hook manifest
   consumed by downstream repositories — declares the `validate-commit-message`
@@ -38,6 +41,8 @@ and runs the same hooks it distributes.
   type prefixes).
 
 ## Tools
+
+- **`make test`** — Run the tests.
 
 - **`make version`** — Tag a release point. Interactive. Moves the
   `CHANGELOG.md` "Unreleased" entries under the new version, commits, and
