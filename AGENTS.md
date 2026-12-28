@@ -56,6 +56,9 @@ and runs the same hooks it distributes.
 - SHOULD run `pre-commit install` locally so commits in this repository are
   validated by the same hook it ships.
 
+- Agents SHOULD use `tmp/` at the repository root as their scratchpad. Create
+  the directory as needed. Git ignores its contents.
+
 ## References
 
 The following technical standards (TS) govern this project. Fetch and ingest
