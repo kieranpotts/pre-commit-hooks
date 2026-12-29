@@ -47,7 +47,8 @@ The `validate-commit-message` hook enforces these rules:
 - There is no Conventional Commits scope or `!`, as in `fix(parser)!: …`.
 - The subject line is at most 72 characters. The hook prints a warning above 50.
 - A blank line separates the subject from the body.
-- There are no trailers, eg. `Closes: #123` or `Co-Authored-By: …`.
+
+Trailers are allowed, eg. `Closes: #123`.
 
 `version` descriptions may include uppercase letters, eg. `version: 1.0.0-RC.1`. For `merge` and `revert` messages, only the type and the first character of the description are checked.
 

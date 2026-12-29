@@ -85,17 +85,16 @@ class ValidateCommitMessageTest(unittest.TestCase):
         self.assert_accepts("fix: handle nulls\n\nThe API may return null.\n")
         self.assert_rejects("fix: handle nulls\nThe API may.\n", "blank line")
 
-    def test_rejects_trailers(self):
-        self.assert_rejects("fix: a\n\nCloses: #1\n", 'Remove the trailer "Closes: #1"')
-        self.assert_rejects(
-            "fix: a\n\nWhy.\n\nCo-Authored-By: A <a@example.com>\n",
-            'Remove the trailer "Co-Authored-By: A <a@example.com>"',
+    def test_accepts_trailers(self):
+        self.assert_accepts("fix: a\n\nCloses: #1\n")
+        self.assert_accepts(
+            "fix: a\n\nWhy.\n\nRefs: #1\nCo-Authored-By: A <a@example.com>\n"
         )
-        self.assert_rejects("fix: a\n\nWhy.\n---\n\nRefs: #1\n", "Remove the trailer")
+        self.assert_rejects("fix: a\nCloses: #1\n", "blank line")
 
     def test_ignores_what_git_discards(self):
         self.assert_accepts(
-            "\nfix: a\n\nWhy.\n# Refs: #1\n"
+            "\nfix: a\n# A comment.\n\nWhy.\n"
             "# ------------------------ >8 ------------------------\n"
             "diff --git a/x b/x\n\nRefs: #1\n"
         )

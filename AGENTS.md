@@ -22,7 +22,7 @@ and runs the same hooks it distributes.
 
 - [**hooks/validate_commit_message.py**](./hooks/validate_commit_message.py) —
   Validates that a commit message matches `<type>: <description>[ - <flag>]`,
-  and checks its characters, length, and trailers. `<type>` is one of the
+  and checks its characters, length, and layout. `<type>` is one of the
   revision types defined in TS-9 (eg. `behavior`, `chore`, `fix`) plus the
   extended set for non-executable content repositories (`create`, `update`,
   `delete`).
