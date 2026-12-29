@@ -48,6 +48,9 @@ and runs the same hooks it distributes.
   `CHANGELOG.md` "Unreleased" entries under the new version, commits, and
   creates an annotated tag, without pushing.
 
+- **`make format`** — Format the Markdown files, in place. To format only some
+  files, run `./run/format <file>...` directly.
+
 ## Rules
 
 - MUST update `VALID_TYPES` in `hooks/validate_commit_message.py` and
