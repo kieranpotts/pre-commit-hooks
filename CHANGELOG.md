@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-29
+
 - `validate-commit-message` hook allows trailers again, eg. `Closes: #123`,
   consistent with TS-9.
 
